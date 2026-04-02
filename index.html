@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aakanksha Khandare – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink-light: #fdf0f3;
+    --pink-mid: #f4c8d4;
+    --pink-strong: #e8879a;
+    --rose: #c0526a;
+    --deep-rose: #8b3a52;
+    --text-dark: #3d1f28;
+    --text-mid: #6b3040;
+    --text-soft: #a0607a;
+    --white: #fff;
+    --card-bg: rgba(255,255,255,0.75);
+    --nav-h: 64px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--pink-light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    background: rgba(253,240,243,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--pink-mid);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    color: var(--deep-rose);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+
+  /* ── PAGES ── */
+  .page {
+    min-height: 100vh;
+    padding-top: var(--nav-h);
+    display: flex; flex-direction: column;
+  }
+
+  /* ── PAGE 1: HERO ── */
+  #home {
+    background:
+      radial-gradient(ellipse at 80% 20%, rgba(232,135,154,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 10% 80%, rgba(192,82,106,0.12) 0%, transparent 50%),
+      var(--pink-light);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 260px;
+    font-weight: 700;
+    color: rgba(232,135,154,0.07);
+    white-space: nowrap;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    pointer-events: none;
+    user-select: none;
+  }
+  .hero-inner {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 60px 24px;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--pink-mid);
+    color: var(--deep-rose);
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+  .hero-name-first {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(56px, 10vw, 110px);
+    font-weight: 700;
+    color: var(--deep-rose);
+    line-height: 1;
+    display: block;
+  }
+  .hero-name-last {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(46px, 8vw, 90px);
+    font-weight: 700;
+    color: var(--rose);
+    display: block;
+    line-height: 1;
+    margin-top: -6px;
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text-soft);
+    margin: 24px auto 0;
+    max-width: 480px;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .hero-ctas {
+    display: flex; gap: 16px; justify-content: center;
+    margin-top: 40px; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--deep-rose);
+    color: var(--white);
+    padding: 13px 32px;
+    border-radius: 30px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    font-family: 'Jost', sans-serif;
+  }
+  .btn-primary:hover { background: var(--rose); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid var(--rose);
+    color: var(--rose);
+    padding: 12px 32px;
+    border-radius: 30px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-family: 'Jost', sans-serif;
+  }
+  .btn-outline:hover { background: var(--rose); color: var(--white); transform: translateY(-2px); }
+
+  /* floating petals */
+  .petal {
+    position: absolute;
+    width: 12px; height: 18px;
+    background: var(--pink-mid);
+    border-radius: 50% 50% 50% 0;
+    opacity: 0.5;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(15deg); }
+  }
+
+  /* ── SECTION SHARED ── */
+  .section-wrap {
+    padding: 80px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .section-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    color: var(--deep-rose);
+    line-height: 1.15;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--rose);
+  }
+  .section-line {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--pink-strong), var(--rose));
+    margin: 16px auto 0;
+    border-radius: 2px;
+  }
+
+  /* ── PAGE 2: REELS ── */
+  #reels { background: var(--white); }
+  .reels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .reel-card {
+    background: var(--pink-light);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--pink-mid);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+  .reel-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(139,58,82,0.15); }
+  .reel-embed {
+    width: 100%;
+    aspect-ratio: 9/16;
+    background: linear-gradient(160deg, #f4c8d4, #e8a0b4);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .reel-embed iframe,
+  .reel-embed video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border: none;
+  }
+  .reel-placeholder {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 12px; width: 100%; height: 100%;
+  }
+  .play-icon {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .play-icon::after {
+    content: '';
+    border-left: 18px solid var(--rose);
+    border-top: 11px solid transparent;
+    border-bottom: 11px solid transparent;
+    margin-left: 4px;
+  }
+  .reel-label {
+    color: var(--deep-rose);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .reel-info {
+    padding: 16px 18px;
+  }
+  .post-cell {
+  aspect-ratio: auto;
+}
+
+.post-cell iframe {
+  width: 100%;
+  height: 500px; /* you can adjust */
+  border: none;
+}
+  .reel-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--deep-rose);
+    margin-bottom: 6px;
+  }
+  .reel-desc {
+    font-size: 12.5px;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+  .reel-link-wrap {
+    padding: 0 18px 16px;
+  }
+  .reel-link {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--rose);
+    text-decoration: none;
+    border: 1px solid var(--pink-mid);
+    border-radius: 20px;
+    padding: 8px;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .reel-link:hover { background: var(--rose); color: var(--white); border-color: var(--rose); }
+
+  /* ── PAGE 3: STORIES / POSTS ── */
+  #stories { background: var(--pink-light); }
+  .stories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  .story-ring {
+    cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    transition: transform 0.2s;
+  }
+  .story-ring:hover { transform: scale(1.05); }
+  .story-ring-circle {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, var(--pink-strong), var(--rose), var(--deep-rose));
+  }
+  .story-ring-inner {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    border: 3px solid var(--white);
+    overflow: hidden;
+    background: linear-gradient(160deg, #f4c8d4, #e8a0b4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+  }
+  .story-ring-inner img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .story-name {
+    font-size: 12px;
+    color: var(--text-mid);
+    font-weight: 500;
+    text-align: center;
+  }
+
+  /* Posts grid */
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin-top: 48px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .post-cell {
+    aspect-ratio: 1/1;
+    background: linear-gradient(160deg, #f4c8d4, #e8a0b4);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .post-cell img { width: 100%; height: 100%; object-fit: cover; }
+  .post-cell-overlay {
+    position: absolute; inset: 0;
+    background: rgba(139,58,82,0);
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.25s;
+    flex-direction: column; gap: 8px;
+  }
+  .post-cell:hover .post-cell-overlay { background: rgba(139,58,82,0.55); }
+  .post-cell-overlay span {
+    color: rgba(255,255,255,0);
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 1px;
+    transition: color 0.25s;
+    text-transform: uppercase;
+  }
+  .post-cell:hover .post-cell-overlay span { color: var(--white); }
+  .post-add {
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 10px;
+    font-size: 12px; color: var(--text-soft);
+    letter-spacing: 1px; text-transform: uppercase; font-weight: 500;
+  }
+  .post-add-icon {
+    width: 44px; height: 44px;
+    border: 2px dashed var(--pink-strong);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; color: var(--pink-strong);
+  }
+
+  /* ── PAGE 4: ABOUT / SKILLS ── */
+  #about { background: var(--white); }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .about-text p {
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--text-mid);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .about-text p strong {
+    font-weight: 500;
+    color: var(--deep-rose);
+  }
+  .skills-col { display: flex; flex-direction: column; gap: 16px; }
+  .skill-row { display: flex; flex-direction: column; gap: 6px; }
+  .skill-label {
+    display: flex; justify-content: space-between;
+    font-size: 13px; font-weight: 500;
+    color: var(--text-mid);
+  }
+  .skill-bar {
+    height: 6px;
+    background: var(--pink-mid);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink-strong), var(--rose));
+    border-radius: 3px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s ease;
+  }
+  .skill-fill.animated { transform: scaleX(1); }
+
+  /* platforms */
+  .platforms-wrap { margin-top: 48px; }
+  .platforms-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--deep-rose);
+    margin-bottom: 20px;
+  }
+  .platform-chips { display: flex; flex-wrap: wrap; gap: 12px; }
+  .platform-chip {
+    background: var(--pink-light);
+    border: 1px solid var(--pink-mid);
+    border-radius: 24px;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: var(--deep-rose);
+    font-weight: 500;
+    display: flex; align-items: center; gap: 8px;
+    transition: all 0.2s;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .platform-chip:hover { background: var(--rose); color: var(--white); border-color: var(--rose); }
+  .chip-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── PAGE 5: CONTACT ── */
+  #contact {
+    background: linear-gradient(160deg, var(--deep-rose), var(--rose));
+    color: var(--white);
+  }
+  #contact .section-eyebrow { color: rgba(255,255,255,0.6); }
+  #contact .section-title { color: var(--white); }
+  #contact .section-title em { color: var(--pink-mid); }
+  #contact .section-line { background: rgba(255,255,255,0.4); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .contact-info p {
+    font-size: 15px;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.8);
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+  .contact-detail {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 16px;
+  }
+  .contact-detail-icon {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .contact-detail-text {
+    font-size: 14px;
+    color: rgba(255,255,255,0.9);
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-input {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: var(--white);
+    font-family: 'Jost', sans-serif;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    resize: none;
+  }
+  .form-input::placeholder { color: rgba(255,255,255,0.45); }
+  .form-input:focus { border-color: rgba(255,255,255,0.55); background: rgba(255,255,255,0.18); }
+  .btn-white {
+    background: var(--white);
+    color: var(--rose);
+    border: none;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    transition: all 0.2s;
+    align-self: flex-start;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 24px 48px;
+    font-size: 12.5px;
+    letter-spacing: 0.5px;
+  }
+  footer span { color: var(--pink-strong); }
+
+  /* ── DIVIDER WAVE ── */
+  .wave-divider { line-height: 0; overflow: hidden; }
+  .wave-divider svg { display: block; width: 100%; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 11px; letter-spacing: 1px; }
+    .section-wrap { padding: 60px 20px; }
+    .about-inner { grid-template-columns: 1fr; gap: 40px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+    .posts-grid { grid-template-columns: repeat(2, 1fr); }
+    .reels-grid { grid-template-columns: 1fr; }
+    .hero-bg-text { font-size: 120px; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">AK</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#reels">Reels</a></li>
+    <li><a href="#stories">Posts</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE 1: HERO -->
+<section class="page" id="home">
+  <div class="petal" style="left:8%;top:30%;animation-delay:0s;"></div>
+  <div class="petal" style="left:15%;top:60%;animation-delay:1.5s;transform:rotate(45deg);"></div>
+  <div class="petal" style="right:12%;top:25%;animation-delay:0.8s;transform:rotate(-30deg);"></div>
+  <div class="petal" style="right:20%;top:65%;animation-delay:2s;transform:rotate(20deg);"></div>
+  <div class="petal" style="left:50%;top:20%;animation-delay:1s;transform:rotate(60deg);"></div>
+
+  <div class="hero-bg-text">AK</div>
+
+  <div class="hero-inner">
+    <div class="hero-tag">✦ Content Creator &amp; Visual Storyteller</div>
+    <span class="hero-name-first">Aakanksha</span>
+    <span class="hero-name-last">Khandare</span>
+    <p class="hero-sub">Creating aesthetic short-form content, reels, and visuals that connect with audiences. Based in Pune · Available for remote work.</p>
+    <div class="hero-ctas">
+      <a href="#reels" class="btn-primary">View My Reels</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE DIVIDER -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#ffffff"/>
+  </svg>
+</div>
+
+<!-- PAGE 2: REELS -->
+<section class="page" id="reels" style="min-height:auto;">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">✦ Short-form video</div>
+      <h2 class="section-title">My <em>Reels</em> &amp; Videos</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="reels-grid">
+
+     <!-- REEL CARD 1 -->
+<div class="reel-card reveal">
+  <div class="reel-embed" id="reel-embed-1">
+    <iframe 
+      src="https://www.instagram.com/reel/DPrQ9SmEi-0/embed" 
+      allowfullscreen>
+    </iframe>
+  </div>
+  <div class="reel-info">
+    <div class="reel-title">Aesthetic Transition Reel · Trend Edit</div>
+    <div class="reel-desc">Aesthetic Instagram-style transitions with trending audio.</div>
+  </div>
+  <div class="reel-link-wrap">
+    <a href="https://www.instagram.com/reel/DPrQ9SmEi-0/" target="_blank" class="reel-link" id="reel-link-1">Watch on Instagram ↗</a>
+  </div>
+</div>
+
+<!-- REEL CARD 2 -->
+<div class="reel-card reveal">
+  <div class="reel-embed" id="reel-embed-2">
+    <iframe 
+      src="https://www.instagram.com/reel/DPoY2lNDLDc/embed" 
+      allowfullscreen>
+    </iframe>
+  </div>
+  <div class="reel-info">
+    <div class="reel-title">Eyes and Art</div>
+    <div class="reel-desc">Aesthetic art</div>
+  </div>
+  <div class="reel-link-wrap">
+    <a href="https://www.instagram.com/reel/DPoY2lNDLDc/" target="_blank" class="reel-link" id="reel-link-2">Watch on Instagram ↗</a>
+  </div>
+</div>
+
+<!-- REEL CARD 3 -->
+<div class="reel-card reveal">
+  <div class="reel-embed" id="reel-embed-3">
+    <iframe 
+      src="https://www.youtube.com/embed/V2crdLGYmCY" 
+      allowfullscreen>
+    </iframe>
+  </div>
+  <div class="reel-info">
+    <div class="reel-title">AI Storytelling Video · 30K+ Views</div>
+    <div class="reel-desc">YouTube channel — AI-driven emotional storytelling with strong engagement.</div>
+  </div>
+  <div class="reel-link-wrap">
+    <a href="https://youtube.com/shorts/V2crdLGYmCY" target="_blank" class="reel-link" id="reel-link-3">Watch on YouTube ↗</a>
+  </div>
+</div>
+
+<!-- REEL CARD 4 -->
+<div class="reel-card reveal">
+  <div class="reel-embed" id="reel-embed-4">
+    <iframe 
+      src="https://www.instagram.com/reel/DPpA2FHjGkT/embed" 
+      allowfullscreen>
+    </iframe>
+  </div>
+  <div class="reel-info">
+    <div class="reel-title">Creative Reel </div>
+    <div class="reel-desc">Visually engaging content focusing on composition, mood, and transitions.</div>
+  </div>
+  <div class="reel-link-wrap">
+    <a href="https://www.instagram.com/reel/DPpA2FHjGkT/" target="_blank" class="reel-link">Watch on Instagram ↗</a>
+  </div>
+</div>
+
+<!-- REEL CARD 5 -->
+<div class="reel-card reveal">
+  <div class="reel-embed" id="reel-embed-4">
+    <iframe 
+      src="https://www.instagram.com/reel/DUlOeOjDHw7/embed" 
+      allowfullscreen>
+    </iframe>
+  </div>
+  <div class="reel-info">
+    <div class="reel-title">Creative Reel </div>
+    <div class="reel-desc">Visually engaging content focusing on composition, mood, and transitions.</div>
+  </div>
+  <div class="reel-link-wrap">
+    <a href="https://www.instagram.com/reel/DUlOeOjDHw7/" target="_blank" class="reel-link">Watch on Instagram ↗</a>
+  </div>
+</div>
+
+<!-- REEL CARD 6 -->
+<div class="reel-card reveal">
+  <div class="reel-embed" id="reel-embed-4">
+    <iframe 
+      src="https://www.instagram.com/reel/DV0_5GvAbH0/embed" 
+      allowfullscreen>
+    </iframe>
+  </div>
+  <div class="reel-info">
+    <div class="reel-title">Creative Reel </div>
+    <div class="reel-desc">Visually engaging content focusing on composition, mood, and transitions.</div>
+  </div>
+  <div class="reel-link-wrap">
+    <a href="https://www.instagram.com/reel/DV0_5GvAbH0/" target="_blank" class="reel-link">Watch on Instagram ↗</a>
+  </div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider" style="transform:scaleY(-1);background:#fff;">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="var(--pink-light)"/>
+  </svg>
+</div>
+
+<!-- PAGE 3: STORIES / POSTS -->
+<section class="page" id="stories" style="min-height:auto;">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">✦ Visual content</div>
+      <h2 class="section-title">Stories &amp; <em>Posts</em></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- Story bubbles -->
+   <!-- Story bubbles -->
+<div class="stories-grid reveal">
+
+  <div class="story-ring">
+    <div class="story-ring-circle">
+      <div class="story-ring-inner">
+        <img src="./story1.jpeg">
+      </div>
+    </div>
+    <span class="story-name">Shopping</span>
+  </div>
+
+  <div class="story-ring">
+    <div class="story-ring-circle">
+      <div class="story-ring-inner">
+        <img src="WhatsApp Image 2026-04-02 at 9.21.41 PM.jpeg">
+      </div>
+    </div>
+    <span class="story-name">Meeee</span>
+  </div>
+
+  <div class="story-ring">
+    <div class="story-ring-circle">
+      <div class="story-ring-inner">
+        <img src="./WhatsApp Image 2026-04-02 at 9.22.31 PM.jpeg">
+      </div>
+    </div>
+    <span class="story-name">Desi core</span>
+  </div>
+
+  <div class="story-ring">
+    <div class="story-ring-circle">
+      <div class="story-ring-inner">
+        <img src="./WhatsApp Image 2026-04-02 at 9.22.34 PM.jpeg">
+      </div>
+    </div>
+    <span class="story-name">Aesthetic</span>
+  </div>
+
+  <div class="story-ring">
+    <div class="story-ring-circle">
+      <div class="story-ring-inner">
+        <img src="./WhatsApp Image 2026-04-02 at 9.22.35 PM.jpeg">
+      </div>
+    </div>
+    <span class="story-name">cute</span>
+  </div>
+
+    <div class="story-ring">
+    <div class="story-ring-circle">
+      <div class="story-ring-inner">
+        <img src="./WhatsApp Image 2026-04-02 at 9.22.38 PM.jpeg">
+      </div>
+    </div>
+    <span class="story-name">Me again</span>
+  </div>
+
+    <div class="story-ring">
+    <div class="story-ring-circle">
+      <div class="story-ring-inner">
+        <img src="./WhatsApp Image 2026-04-02 at 9.22.36 PM.jpeg">
+      </div>
+    </div>
+    <span class="story-name">Food</span>
+  </div>
+
+</div>
+
+    <p style="text-align:center;font-size:12.5px;color:var(--text-soft);margin-top:16px;font-style:italic;"> Some of my Posts</p>
+
+    <!-- Posts Grid -->
+   <div class="posts-grid reveal">
+
+  <div class="post-cell">
+    <iframe 
+      src="https://www.instagram.com/p/DReXoMzj1D-/embed" 
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <div class="post-cell">
+    <iframe 
+      src="https://www.instagram.com/p/DS4-vEVkyiF/embed" 
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <div class="post-cell">
+    <iframe 
+      src="https://www.instagram.com/p/DVEF6Eej4O3/embed" 
+      allowfullscreen>
+    </iframe>
+  </div>
+
+
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,20 C360,60 1080,-20 1440,20 L1440,60 L0,60 Z" fill="#ffffff"/>
+  </svg>
+</div>
+
+<!-- PAGE 4: ABOUT -->
+<section class="page" id="about" style="min-height:auto;">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">✦ Who I am</div>
+      <h2 class="section-title">About <em>Me</em></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="about-inner">
+      <div class="about-text reveal">
+        <p>A <strong>creative soul</strong> with a keen eye for design and a deep love for aesthetics. My passion lies in crafting visuals that feel both playful and purposeful.</p>
+        <p>Whether it's making art for college clubs or curating social trends, I've always been the <strong>go-to person</strong> among friends and family for anything creative — and I cherish every bit of it.</p>
+        <p>I've achieved <strong>30,000+ views on YouTube within one week</strong> through AI emotional storytelling content, and I'm confident on camera with a natural, engaging presence.</p>
+        <p>Currently on summer break — <strong>fully available, remote-ready</strong>, and excited to create.</p>
+
+        <div class="platforms-wrap">
+          <div class="platforms-title">Find me on</div>
+          <div class="platform-chips">
+            <a href="https://www.instagram.com/aakanksha._.khandare/" target="_blank" class="platform-chip">
+              <div class="chip-dot" style="background:#e8879a;"></div>
+              Instagram · aakanksha._.khandare
+            </a>
+            <a href="https://www.instagram.com/wishful._.dreamer/" target="_blank" class="platform-chip">
+              <div class="chip-dot" style="background:#c0526a;"></div>
+              Instagram · wishful._.dreamer
+            </a>
+            <a href="https://youtube.com/@neoracoon?si=TFpdhngVEkwjzhfK" target="_blank" class="platform-chip">
+              <div class="chip-dot" style="background:#8b3a52;"></div>
+              YouTube · neotheRacoon
+            </a>
+            <a href="https://youtube.com/@pixiegroove?si=_J8ET0rRSjwpQkFi" target="_blank" class="platform-chip">
+              <div class="chip-dot" style="background:#3d1f28;"></div>
+              YouTube · Pixie Groove
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="skills-col reveal">
+        <div class="skill-row">
+          <div class="skill-label"><span>Canva – Visual Design</span><span>95%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="0.95"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>CapCut / VN – Video Editing</span><span>85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="0.85"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>Short-form Content Creation</span><span>90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="0.90"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>UGC &amp; On-Camera Presence</span><span>88%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="0.88"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>AI Prompting &amp; Storytelling</span><span>92%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="0.92"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>Trend Curation</span><span>90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="0.90"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>Content Aesthetics &amp; Styling</span><span>95%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="0.95"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 5: CONTACT -->
+<section class="page" id="contact" style="min-height:auto;">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">✦ Let's work together</div>
+      <h2 class="section-title">Get in <em>Touch</em></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p>I'm currently available for internships and freelance content creation projects. Let's make something beautiful together!</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📷</div>
+          <div class="contact-detail-text">aakanksha._.khandare</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉️</div>
+          <div class="contact-detail-text">aakankshakhandare2@gmail.com</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div class="contact-detail-text">9307473430</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text">Pune, Maharashtra · Open to Remote</div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" onsubmit="handleForm(event)">
+        <input type="text" placeholder="Your name" class="form-input" required>
+        <input type="email" placeholder="Your email" class="form-input" required>
+        <input type="text" placeholder="Subject" class="form-input">
+        <textarea placeholder="Your message..." class="form-input" rows="5" required></textarea>
+        <button type="submit" class="btn-white">Send Message ✦</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Crafted with love by <span>Aakanksha Khandare</span> · 2025 · All rights reserved</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Skill bar animation
+  const skillObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-fill').forEach(bar => {
+          const w = bar.dataset.width;
+          bar.style.transform = `scaleX(${w})`;
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.skills-col').forEach(c => skillObs.observe(c));
+
+  // Form handler
+  function handleForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = 'Message sent! ✦';
+    btn.style.background = 'var(--pink-mid)';
+    setTimeout(() => { btn.textContent = 'Send Message ✦'; btn.style.background = ''; }, 3000);
+  }
+
+  // Story rings open link (wire up your story links here)
+  const storyLinks = [
+    'https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTc4OTE1OTM1ODc5MzA2?story_media_id=3328096106499841037_56740226105&igsh=OWlwb3lyYmw0NG0w',
+    'https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MjA5Mjc4NDkyMjgxOTYy?story_media_id=3385361641037629139_56740226105&igsh=MXJteHE5NmhnMTV5cQ==',
+    'https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MjA5Mjc4NDkyMjgxOTYy?story_media_id=3595906574201804834_56740226105&igsh=MXJteHE5NmhnMTV5cQ==',
+    'https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MjA5Mjc4NDkyMjgxOTYy?story_media_id=3665667521451196484_56740226105&igsh=MXJteHE5NmhnMTV5cQ==',
+    'https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MjA5Mjc4NDkyMjgxOTYy?story_media_id=3782925415850402807_56740226105&igsh=MXJteHE5NmhnMTV5cQ==',
+    'https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MjA5Mjc4NDkyMjgxOTYy?story_media_id=3782925415850402807_56740226105&igsh=MXJteHE5NmhnMTV5cQ==',
+    'https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTMzNTQ0MjA0MTg2ODIw?story_media_id=3838244903776531155_56740226105&igsh=MXZveHFoMmN4YzVqdg==',
+    'https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTMzNTQ0MjA0MTg2ODIw?story_media_id=3838233292944829293_56740226105&igsh=MXZveHFoMmN4YzVqdg=='
+  ];
+  document.querySelectorAll('.story-ring').forEach((ring, i) => {
+    ring.addEventListener('click', () => {
+      if (storyLinks[i] && !storyLinks[i].includes('PASTE')) {
+        window.open(storyLinks[i], '_blank');
+      }
+    });
+  });
+</script>
+</body>
+</html>
